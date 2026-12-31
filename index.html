@@ -1,574 +1,851 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mountaha Boukalel | UI/UX Designer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mountaha Boukalel | Product Designer</title>
+<meta name="description" content="Product designer for automotive, SaaS and GIS platforms. Design systems, roadmaps and Arabic-first interfaces. Open to roles in Saudi Arabia and remote.">
+<meta name="theme-color" content="#2A44F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mountaha Boukalel | Product Designer">
+<meta property="og:description" content="Product designer for automotive, SaaS and GIS platforms. Open to roles in Saudi Arabia and remote.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A44F2'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='white'%3Em.%3C/text%3E%3C/svg%3E">
+<style>
+html, body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+try {
+  document.documentElement.classList.add("js");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.setAttribute("data-motion", "off");
+} catch (e) {}
+</script>
+<style>
+/* Layout concept: one big moment per screen. Left-aligned editorial grid, a numbers marquee after the hero,
+   work as an index of expandable rows, sidequests as an uneven bento, Arabic and Latin at equal weight. */
+:root {
+  --bg: #F4F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #E9ECF3;
+  --surface-hover: #EEF0F7;
+  --border: #D5D9E4;
+  --border-hover: #0E1220;
+  --text: #0E1220;
+  --text-secondary: #4A5163;
+  --text-tertiary: #646C80;
+  --accent: #2A44F2;
+  --accent-hover: #1B31C9;
+  --accent-ink: #FFFFFF;
+  --highlight: #F2B134;
+  --bg-rgb: 244, 245, 248;
+  --text-rgb: 14, 18, 32;
+  --accent-rgb: 42, 68, 242;
+  --display: "Syne", "Readex Pro", "Helvetica Neue", Arial, sans-serif;
+  --body: "Readex Pro", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0E16; --surface: #121724; --surface-alt: #181E2E; --surface-hover: #1B2336;
+    --border: #262E43; --border-hover: #EDEFF7;
+    --text: #EDEFF7; --text-secondary: #A5ADC2; --text-tertiary: #8C94AA;
+    --accent: #8A9BFF; --accent-hover: #A8B5FF; --accent-ink: #0B0E16;
+    --bg-rgb: 11, 14, 22; --text-rgb: 237, 239, 247; --accent-rgb: 138, 155, 255;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0E16; --surface: #121724; --surface-alt: #181E2E; --surface-hover: #1B2336;
+  --border: #262E43; --border-hover: #EDEFF7;
+  --text: #EDEFF7; --text-secondary: #A5ADC2; --text-tertiary: #8C94AA;
+  --accent: #8A9BFF; --accent-hover: #A8B5FF; --accent-ink: #0B0E16;
+  --bg-rgb: 11, 14, 22; --text-rgb: 237, 239, 247; --accent-rgb: 138, 155, 255;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 400 1.0625rem/1.65 var(--body);
+  padding-inline: clamp(1rem, 4vw, 3rem); padding-block: 0 2rem;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.wrap { max-width: 80rem; margin-inline: auto; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mono { font-family: var(--mono); }
+.label { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); }
+.skip { position: absolute; inset-inline-start: 1rem; top: -4rem; background: var(--accent); color: var(--accent-ink); padding: 0.6rem 1rem; border-radius: 0.5rem; z-index: 50; }
+.skip:focus { top: 1rem; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding: 0.9rem 0; margin-inline: calc(clamp(1rem, 4vw, 3rem) * -1); padding-inline: clamp(1rem, 4vw, 3rem); border-bottom: 1px solid transparent; transition: background 0.25s, border-color 0.25s; }
+.nav.is-scrolled { background: rgba(var(--bg-rgb), 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: var(--border); }
+.brand { font: 800 1.15rem var(--display); letter-spacing: -0.02em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.brand span { color: var(--accent); }
+.nav__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.nav__links a { text-decoration: none; font-size: 0.95rem; color: var(--text-secondary); min-height: 44px; display: inline-flex; align-items: center; transition: color 0.2s; }
+.nav__links a:hover { color: var(--accent); }
+.nav__tools { display: flex; align-items: center; gap: 0.5rem; }
+.pill { font: 500 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); padding: 0.5rem 0.85rem; min-height: 44px; border-radius: 999px; cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+.pill:hover { border-color: var(--border-hover); color: var(--text); }
+.pill:active { background: var(--surface-alt); }
+.menu-btn { display: none; }
+
+/* buttons */
+.btn { display: inline-flex; gap: 0.6rem; align-items: center; justify-content: center; min-height: 44px; padding: 0.8rem 1.4rem; border: 1.5px solid var(--text); border-radius: 999px; background: transparent; color: var(--text); font: 500 0.95rem var(--body); cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+.magnet { will-change: transform; }
+
+/* hero */
+.hero { position: relative; padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem); isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -4rem -100vw 0; z-index: -2; background: radial-gradient(38rem circle at var(--gx, 72%) var(--gy, 28%), rgba(var(--accent-rgb), 0.2), transparent 62%); }
+.hero::after { content: ""; position: absolute; inset: -4rem -100vw 0; z-index: -1; opacity: 0.14; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.hero__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.live { display: inline-flex; align-items: center; gap: 0.6rem; }
+.live::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); }
+h1 { font-size: clamp(2.9rem, 11.5vw, 9.5rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
+.line { display: block; overflow: hidden; padding-block-end: 0.08em; }
+.line > span { display: block; animation: rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.line:nth-child(2) > span { animation-delay: 0.1s; }
+.line em { font-style: normal; color: var(--accent); }
+@keyframes rise { from { transform: translateY(108%); } }
+.hero__sub { margin-top: clamp(1.5rem, 4vw, 2.5rem); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+.hero__sub p { font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.45; max-width: 36rem; color: var(--text-secondary); }
+.hero__sub p b { color: var(--text); font-weight: 500; background: linear-gradient(var(--highlight), var(--highlight)) 0 88%/100% 0.35em no-repeat; }
+.hero__ar { font: 600 clamp(1.6rem, 3.4vw, 2.6rem)/1.3 var(--body); justify-self: end; text-align: end; }
+.cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.persona { margin-top: clamp(2.5rem, 6vw, 4.5rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.persona .card { padding: 1.25rem; }
+.persona h3 { font-size: 1.25rem; margin: 0.4rem 0 0.5rem; letter-spacing: -0.02em; }
+.persona p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; overflow: hidden; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+.card > * { position: relative; }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.15), transparent 60%); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(var(--text-rgb), 0.35); }
+.card:hover::before { opacity: 1; }
+.card:focus-within { border-color: var(--accent); }
+.card:active { transform: translateY(0); }
+
+/* marquee */
+.marquee { margin-inline: calc(clamp(1rem, 4vw, 3rem) * -1); overflow: hidden; border-block: 1.5px solid var(--text); background: var(--surface); padding-block: 1rem; }
+.marquee__track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; align-items: center; flex-shrink: 0; }
+.marquee__item { display: inline-flex; align-items: baseline; gap: 0.9rem; padding-inline: clamp(1.25rem, 3vw, 2.5rem); white-space: nowrap; }
+.marquee__item b { font: 800 clamp(2.4rem, 7vw, 5.5rem)/1 var(--display); letter-spacing: -0.04em; }
+.marquee__item span { font: 400 1rem var(--body); color: var(--text-secondary); }
+.marquee__dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--highlight); flex-shrink: 0; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* sections */
+section { padding-block: clamp(4.5rem, 12vw, 9.5rem) 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.sec-head h2 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+.sec-head p { color: var(--text-secondary); }
+
+.reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.js .reveal:not(.in) { opacity: 0.35; transform: translateY(22px); }
+
+/* work index */
+.index { border-bottom: 1px solid var(--border); }
+.case { border-top: 1px solid var(--border); }
+.case summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto 2.25rem; grid-template-areas: "title cat year icon" "title out out icon"; gap: 0.25rem 1.5rem; align-items: center; padding: 1.4rem 0; cursor: pointer; transition: padding 0.25s, color 0.25s; }
+.case summary::-webkit-details-marker { display: none; }
+.case summary:hover { padding-inline: 0.75rem; color: var(--accent); }
+.case summary:active { opacity: 0.8; }
+.case summary:focus-visible { outline-offset: -2px; }
+.case__title { grid-area: title; font: 700 clamp(1.3rem, 3vw, 2.25rem)/1.12 var(--display); letter-spacing: -0.03em; }
+.case__cat { grid-area: cat; }
+.case__year { grid-area: year; font: 400 0.85rem var(--mono); color: var(--text-tertiary); }
+.case__out { grid-area: out; justify-self: end; font: 500 0.85rem var(--mono); color: var(--text-secondary); }
+.case__icon { grid-area: icon; width: 2.25rem; height: 2.25rem; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; transition: transform 0.3s; }
+.case[open] .case__icon { transform: rotate(45deg); }
+.case__body { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem 3rem; padding: 0.5rem 0 2.5rem; }
+.case__meta { display: grid; gap: 1rem; align-content: start; font-size: 0.95rem; }
+.case__meta .label { display: block; margin-bottom: 0.1rem; }
+.case__main { display: grid; gap: 1.5rem; min-width: 0; }
+.did { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; max-width: 44rem; }
+.did li { padding-inline-start: 1.25rem; position: relative; color: var(--text-secondary); }
+.did li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.75em; width: 0.6rem; height: 2px; background: var(--accent); }
+.result { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; display: grid; gap: 0.9rem; max-width: 44rem; }
+.result strong { font: 700 1.2rem var(--display); letter-spacing: -0.02em; }
+.bars { display: grid; gap: 0.45rem; }
+.bar { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 2.5rem; gap: 0.75rem; align-items: center; font: 500 0.8rem var(--mono); }
+.bar i { display: block; height: 0.9rem; border-radius: 0.2rem; width: var(--w); background: var(--text-tertiary); opacity: 0.5; }
+.bar.after i { background: var(--accent); opacity: 1; }
+.bar b { text-align: end; font-variant-numeric: tabular-nums; }
+.note { font: 400 0.75rem var(--mono); color: var(--text-tertiary); }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+.months i { height: 0.9rem; background: var(--accent); border-radius: 0.2rem; }
+.months i:last-child { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px); }
+.tag { font: 500 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); white-space: nowrap; transition: border-color 0.2s, color 0.2s; }
+.tag:hover { border-color: var(--text); color: var(--text); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.chip { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: var(--accent); color: var(--accent-ink); font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--display); letter-spacing: -0.03em; padding: 0.7rem 1.1rem; border-radius: 999px; white-space: nowrap; will-change: transform; }
+.chip.on { opacity: 1; }
+
+/* sidequests */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.bento h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.bento p { color: var(--text-secondary); font-size: 0.97rem; max-width: 34rem; }
+.card__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+/* arabic */
+.rtl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem; align-items: center; }
+.rtl h2 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+.rtl p { color: var(--text-secondary); max-width: 32rem; }
+.rtl ul { margin: 1.25rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: 0.4rem; color: var(--text-secondary); }
+.rtl-word { font: inherit; letter-spacing: inherit; color: var(--accent); background: none; border: 0; border-bottom: 2px dashed var(--accent); padding: 0; cursor: pointer; }
+.rtl-word:hover { color: var(--accent-hover); }
+.demo { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 1.25rem; display: grid; gap: 1rem; }
+.phone { display: grid; gap: 0.75rem; border: 1px solid var(--border); border-radius: 18px; padding: 1rem; background: var(--bg); transition: transform 0.5s; }
+.phone__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.phone__top b { font: 700 1.1rem var(--display); letter-spacing: -0.02em; }
+.thumb { height: 5.5rem; border-radius: 12px; background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.28), rgba(var(--accent-rgb), 0.04)), repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 22px); }
+.phone small { font: 400 0.85rem var(--mono); color: var(--text-secondary); }
+.demo[dir="rtl"] .phone b, .demo[dir="rtl"] .phone small, .demo[dir="rtl"] .btn { font-family: var(--body); }
+.demo-note { font: 400 0.75rem var(--mono); color: var(--text-tertiary); }
+
+/* working with me + about */
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-top: 1.5px solid var(--text); }
+.how > div { padding: 1.5rem 1.5rem 0.5rem 0; }
+.how > div + div { padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--border); }
+.how h3 { font-size: 1.3rem; letter-spacing: -0.02em; margin: 0.5rem 0 0.6rem; }
+.how p { color: var(--text-secondary); font-size: 0.97rem; }
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; }
+.about__lead { font: 600 clamp(1.4rem, 2.8vw, 2.2rem)/1.25 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.about__lead span { color: var(--accent); }
+.xp { border-top: 1.5px solid var(--text); margin-top: 1.5rem; }
+.xp-row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem; padding-block: 1rem; border-bottom: 1px solid var(--border); font-size: 0.97rem; }
+.xp-row time { font: 400 0.8rem var(--mono); color: var(--text-tertiary); padding-top: 0.25rem; }
+.xp-row p { color: var(--text-secondary); font-size: 0.92rem; }
+.facts { display: grid; gap: 1.5rem; align-content: start; }
+.facts h3 { font: 500 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+.facts p, .facts li { color: var(--text-secondary); font-size: 0.97rem; }
+.facts ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; }
+
+/* contact */
+.contact { padding-block: clamp(5rem, 12vw, 9rem) 0; }
+.contact h2 { font-size: clamp(2.6rem, 9vw, 7.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
+.contact h2 em { font-style: normal; color: var(--accent); }
+.contact__row { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; }
+.email { font: 500 clamp(1rem, 2.4vw, 1.4rem) var(--mono); overflow-wrap: anywhere; user-select: all; }
+footer { margin-top: clamp(4rem, 9vw, 7rem); padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+@media (max-width: 60rem) {
+  .hero__sub { grid-template-columns: minmax(0, 1fr); }
+  .hero__ar { justify-self: start; text-align: start; }
+  .sec-head, .rtl, .about { grid-template-columns: minmax(0, 1fr); }
+  .case__body { grid-template-columns: minmax(0, 1fr); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chip { display: none; }
+}
+@media (max-width: 37.5rem) {
+  .menu-btn { display: inline-flex; }
+  .nav__links { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-block: 0.5rem 1rem; order: 3; }
+  .nav__links.open { display: flex; }
+  .nav__tools { margin-inline-start: auto; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .case summary { grid-template-columns: minmax(0, 1fr) 2.25rem; grid-template-areas: "title icon" "cat icon" "year icon" "out out"; }
+  .case__out { justify-self: start; }
+  .case__cat { justify-self: start; }
+  .xp-row { grid-template-columns: minmax(0, 1fr); }
+  .how > div, .how > div + div { padding-inline: 0; border-inline-start: 0; border-top: 1px solid var(--border); }
+  .how > div:first-child { border-top: 0; }
+}
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html[data-motion="off"] .reveal { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* sidequest images */
+.bento .card.sq { padding: 0; gap: 0; min-height: 0; align-content: start; grid-template-rows: auto 1fr; }
+.sq--half { grid-column: span 3; }
+.sq--full { grid-column: span 6; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto; align-items: stretch; }
+.sq__body { padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 1.5rem; align-content: space-between; }
+.sq--full .sq__body { align-content: center; gap: 2rem; padding: 2rem; }
+.shot { position: relative; margin: 0; aspect-ratio: 16 / 10; background: var(--surface-alt); overflow: hidden; border-bottom: 1px solid var(--border); }
+.sq--full .shot { aspect-ratio: 16 / 9; border-bottom: 0; border-inline-end: 1px solid var(--border); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card:hover .shot img { transform: scale(1.025); }
+.shot__empty { display: none; position: absolute; inset: 0; place-content: center; justify-items: center; gap: 0.4rem; text-align: center;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, var(--border) 14px 15px); }
+.shot.is-empty img { display: none; }
+.shot.is-empty .shot__empty { display: grid; }
+.shot__file { font-size: 0.72rem; color: var(--text-tertiary); }
+@media (max-width: 60rem) {
+  .sq--half { grid-column: span 3; }
+  .sq--full { grid-template-columns: minmax(0, 1fr); }
+  .sq--full .shot { border-inline-end: 0; border-bottom: 1px solid var(--border); }
+  .sq--full .sq__body { padding: 1.25rem 1.5rem 1.5rem; }
+}
+@media (max-width: 37.5rem) {
+  .sq--half, .sq--full { grid-column: span 1; }
+}
+@media (prefers-reduced-motion: reduce) { .shot img, .card:hover .shot img { transition: none; transform: none; } }
+html[data-motion="off"] .shot img { transition: none !important; transform: none !important; }
+</style>
 
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">
-                    <div class="logo-circle">MB</div>
-                    Mountaha Boukalel
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#main">Skip to content</a>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>Mountaha Boukalel</h1>
-            <div class="tagline">PRODUCT DESIGNER ● UI/UX SPECIALIST ● RESEARCH-LED INNOVATOR</div>
-            <p>Skikda, Algeria | mountahaboukallel@gmail.com</p>
-            <div class="btn-container">
-                <a href="#" class="btn">Download CV</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
+<div class="wrap">
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Mountaha Boukalel, home">mountaha<span>.</span></a>
+    <nav class="nav__links" id="links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#sidequests">Sidequests</a>
+      <a href="#arabic">Arabic UI</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="pill" type="button" id="motion" aria-pressed="true">Motion: on</button>
+      <button class="pill menu-btn" type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="hero__meta">
+        <p class="label live">Currently in Al Khobar, Saudi Arabia <span id="clock"></span></p>
+        <p class="label">Open to Saudi and remote roles</p>
+      </div>
+      <h1 aria-label="Mountaha Boukalel">
+        <span class="line" aria-hidden="true"><span>Mountaha</span></span>
+        <span class="line" aria-hidden="true"><span>Bou<em>kalel</em></span></span>
+      </h1>
+      <div class="hero__sub">
+        <div>
+          <p>Product designer for automotive, SaaS and GIS platforms. I also run the roadmap, because the <b>best hand-off is the one that was planned.</b></p>
+          <div class="cta">
+            <a class="btn btn--primary magnet" href="#work">See the work</a>
+            <a class="btn magnet" href="#contact">Say hello</a>
+          </div>
         </div>
+        <p class="hero__ar" lang="ar" dir="rtl">تصميم المنتجات الرقمية بثلاث لغات</p>
+      </div>
+
+      <div class="persona" aria-label="A few versions of me">
+        <article class="card">
+          <p class="label scramble">version 01 / the designer</p>
+          <h3>Flows, UI and design systems</h3>
+          <p>Cut design-to-development iteration time by 35% with a standardised component library.</p>
+        </article>
+        <article class="card">
+          <p class="label scramble">version 02 / the owner</p>
+          <h3>Roadmaps, backlogs and sprints</h3>
+          <p>Prioritised features and ran Agile delivery across teams in the US, Canada and the Gulf.</p>
+        </article>
+        <article class="card">
+          <p class="label scramble">version 03 / the founder</p>
+          <h3>Zero to deployed MVP</h3>
+          <p>Co-founded a GIS startup and shipped its MVP in under four months.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Results: 35% less design-to-dev iteration time, 40% more engagement, 30% higher satisfaction, MVP in under four months">
+      <div class="marquee__track" aria-hidden="true">
+        <div class="marquee__group">
+          <div class="marquee__item"><b>35%</b><span>less design-to-dev iteration</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>40%</b><span>more user engagement</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>30%</b><span>higher user satisfaction</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>&lt;4 months</b><span>from concept to MVP</span></div><i class="marquee__dot"></i>
+        </div>
+        <div class="marquee__group">
+          <div class="marquee__item"><b>35%</b><span>less design-to-dev iteration</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>40%</b><span>more user engagement</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>30%</b><span>higher user satisfaction</span></div><i class="marquee__dot"></i>
+          <div class="marquee__item"><b>&lt;4 months</b><span>from concept to MVP</span></div><i class="marquee__dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="sec-head reveal">
+        <h2>Work, as an index.</h2>
+        <p>Open a row for what I did and what changed. Numbers are the ones I can stand behind.</p>
+      </div>
+      <div class="index">
+
+        <details class="case reveal" name="work" open>
+          <summary data-out="−35%">
+            <span class="case__title">Component library and hand-off at Easy Global Trade</span>
+            <span class="case__cat tag">Design system</span>
+            <span class="case__year">2022 – 2025</span>
+            <span class="case__out">Iteration time −35%</span>
+            <span class="case__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+          </summary>
+          <div class="case__body">
+            <div class="case__meta">
+              <p><span class="label">Role</span>Lead Product Designer and Product Owner</p>
+              <p><span class="label">Where</span>Remote, USA and Canada</p>
+              <p><span class="label">Product</span>B2B and B2C automotive sales platforms</p>
+            </div>
+            <div class="case__main">
+              <ul class="did">
+                <li>Led information architecture, UX flows, interaction design and high-fidelity UI.</li>
+                <li>Built and documented a design system with a standardised component library and a clearer hand-off process.</li>
+                <li>Owned the roadmap and backlog, prioritising features against business goals and user needs.</li>
+                <li>Introduced analytical reporting and clearer sprint tracking across distributed teams.</li>
+              </ul>
+              <div class="result">
+                <strong>Design-to-development iteration time down 35%.</strong>
+                <div class="bars" role="img" aria-label="Iteration time indexed to 100 before, 65 after">
+                  <div class="bar"><span>Before</span><i style="--w:100%"></i><b>100</b></div>
+                  <div class="bar after"><span>After</span><i style="--w:65%"></i><b>65</b></div>
+                </div>
+                <p class="note">Iteration time, indexed so before = 100.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" name="work">
+          <summary data-out="+40%">
+            <span class="case__title">A UI overhaul led by usability findings</span>
+            <span class="case__cat tag">Product design</span>
+            <span class="case__year">2022 – 2025</span>
+            <span class="case__out">Engagement +40%</span>
+            <span class="case__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+          </summary>
+          <div class="case__body">
+            <div class="case__meta">
+              <p><span class="label">Role</span>Lead Product Designer and Product Owner</p>
+              <p><span class="label">Where</span>Easy Global Trade Inc., remote</p>
+              <p><span class="label">Product</span>Automotive sales platforms</p>
+            </div>
+            <div class="case__main">
+              <ul class="did">
+                <li>Ran usability studies and used the findings to plan a major UI overhaul.</li>
+                <li>Facilitated Agile sprints and stakeholder reviews across US and Canada teams.</li>
+                <li>Kept the work tied to the roadmap so changes shipped on time and stayed aligned.</li>
+              </ul>
+              <div class="result">
+                <strong>User engagement up 40% after the overhaul.</strong>
+                <div class="bars" role="img" aria-label="Engagement indexed to 100 before, 140 after">
+                  <div class="bar"><span>Before</span><i style="--w:71.4%"></i><b>100</b></div>
+                  <div class="bar after"><span>After</span><i style="--w:100%"></i><b>140</b></div>
+                </div>
+                <p class="note">User engagement, indexed so before = 100.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" name="work">
+          <summary data-out="+30%">
+            <span class="case__title">Rebuilding an AI platform at Qareeb</span>
+            <span class="case__cat tag">SaaS and identity</span>
+            <span class="case__year">2024 – 2025</span>
+            <span class="case__out">Satisfaction +30%</span>
+            <span class="case__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+          </summary>
+          <div class="case__body">
+            <div class="case__meta">
+              <p><span class="label">Role</span>Product Designer (contract)</p>
+              <p><span class="label">Where</span>Remote, Algiers</p>
+              <p><span class="label">Product</span>AI-based SaaS platform</p>
+            </div>
+            <div class="case__main">
+              <ul class="did">
+                <li>Redesigned the platform end to end, from the full user experience to the visual identity.</li>
+                <li>Built and documented a scalable design system to support rapid feature delivery.</li>
+                <li>Ran structured usability testing and refined the design over several iterations.</li>
+              </ul>
+              <div class="result">
+                <strong>User satisfaction up 30%.</strong>
+                <div class="bars" role="img" aria-label="Satisfaction indexed to 100 before, 130 after">
+                  <div class="bar"><span>Before</span><i style="--w:76.9%"></i><b>100</b></div>
+                  <div class="bar after"><span>After</span><i style="--w:100%"></i><b>130</b></div>
+                </div>
+                <p class="note">User satisfaction, indexed so before = 100.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" name="work">
+          <summary data-out="&lt;4 mo">
+            <span class="case__title">A GIS startup, from sketch to deployed MVP</span>
+            <span class="case__cat tag">Product and founding</span>
+            <span class="case__year">2023 – 2024</span>
+            <span class="case__out">MVP in under 4 months</span>
+            <span class="case__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+          </summary>
+          <div class="case__body">
+            <div class="case__meta">
+              <p><span class="label">Role</span>Co-founder, Product Manager and Designer</p>
+              <p><span class="label">Where</span>Geo Dzair Solutions, Constantine</p>
+              <p><span class="label">Product</span>B2G and B2B GIS platform</p>
+            </div>
+            <div class="case__main">
+              <ul class="did">
+                <li>Defined business strategy and product vision with team members, executives and city-hall stakeholders.</li>
+                <li>Designed and built the MVP from concept to deployment.</li>
+                <li>Oversaw end-to-end development for quality, scalability and on-time delivery.</li>
+              </ul>
+              <div class="result">
+                <strong>MVP launched in under four months, with initial funding and strategic partnerships secured.</strong>
+                <div class="months" role="img" aria-label="Four month window, MVP shipped before it ended"><i></i><i></i><i></i><i></i></div>
+                <p class="note">Concept to deployment, shown across a four-month window.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="case reveal" name="work">
+          <summary data-out="Now">
+            <span class="case__title">Automotive platforms and internal portals at Bawabati Alalam</span>
+            <span class="case__cat tag">Design and delivery</span>
+            <span class="case__year">2026 – now</span>
+            <span class="case__out">In progress</span>
+            <span class="case__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span>
+          </summary>
+          <div class="case__body">
+            <div class="case__meta">
+              <p><span class="label">Role</span>Product Designer and Project Manager</p>
+              <p><span class="label">Where</span>Dammam, Saudi Arabia</p>
+              <p><span class="label">Product</span>Automotive platforms and admin portals</p>
+            </div>
+            <div class="case__main">
+              <ul class="did">
+                <li>Own information architecture, UX flows, interaction design and high-fidelity UI.</li>
+                <li>Maintain a scalable design system that keeps platforms consistent and speeds up delivery.</li>
+                <li>Set the roadmap, turn stakeholder needs into requirements, and lead Agile sprints in Jira and ClickUp.</li>
+                <li>Trained teams on Jira, ClickUp and internal admin portals, and wrote onboarding material and process guides.</li>
+                <li>Built financial models, forecasts, investor-ready pitch decks and market research.</li>
+              </ul>
+              <div class="tags"><span class="tag">Roadmap</span><span class="tag">Design system</span><span class="tag">Agile</span><span class="tag">Jira</span><span class="tag">ClickUp</span><span class="tag">Forecasting</span><span class="tag">Pitch decks</span></div>
+            </div>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <div class="section-title">
-                <h2>My Portfolio</h2>
-            </div>
-            
-            <div class="portfolio-filters">
-                <button class="filter-btn active">All</button>
-                <button class="filter-btn">UI Design</button>
-                <button class="filter-btn">UX Research</button>
-                <button class="filter-btn">Mobile Apps</button>
-                <button class="filter-btn">Web Design</button>
-            </div>
-            
-            <div class="portfolio-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="./assets/images/projects/hse/inspectra-cover.svg" alt="">
-                    </div>
-                    <div class="project-content">
-                        <h3>Health & Safety App</h3>
-                        <p>A case study for health and safety reporting app</p>
-                        
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <h4>Client</h4>
-                                <p>Personal</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Timeline</h4>
-                                <p>1 week</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Role</h4>
-                                <p>Lead Designer</p>
-                            </div>
-                        </div>
-                        
-                        <div class="tools">
-                            <span class="tool">Figma</span>
-                            <span class="tool">User Testing</span>
-                            <span class="tool">Prototyping</span>
-                        </div>
-                        
-                        <a href="healthAndSafetyApp.html" class="btn">View Case Study</a>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="./assets/images/projects/akari/akari-easy-rental.png" alt="">
-                    </div>
-                    <div class="project-content">
-                        <h3>Akari</h3>
-                        <p>A website for housing and rental solution that allows users to find properties easily. Created during 24h a hackathon hoasted by GDG Constantine.</p>
-                        
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <h4>Timeline</h4>
-                                <p>22hrs</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Role</h4>
-                                <p>UI/UX Designer</p>
-                            </div>
-                        </div>
-                        
-                        <div class="tools">
-                            <span class="tool">Adobe XD</span>
-                            <span class="tool">User Research</span>
-                            <span class="tool">Branding</span>
-                        </div>
-                        
-                        <a href="./akari.html" class="btn">View Case Study</a>
-                    </div>
-                </div>
-
-                                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="./assets/images/projects/farme/farme-cover.svg" alt=""> </div>
-                    <div class="project-content">
-                        <h3>Farme</h3>
-                        <p></p>
-                        
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <h4>Timeline</h4>
-                                <p>6 Months</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Role</h4>
-                                <p>UI/UX Designer, Lead Researcher, Lead developer</p>
-                            </div>
-                        </div>
-                        
-                        <div class="tools">
-                            <span class="tool">Figma</span>
-                            <span class="tool">Academic Research</span>
-                            <span class="tool">Flutter</span>
-                            <span class="tool">Laravel</span>
-                            <span class="tool">ML/DL</span>
-                        </div>
-                        
-                        <a href="./farme.html" class="btn">View Case Study</a>
-                    </div>
-                </div>
-                
-                <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-img">Geo Dzair App</div>
-                    <div class="project-content">
-                        <h3>GIS-Based Mobile Application</h3>
-                        <p>Designed and developed a GIS-based mobile app to address regional logistics and planning issues.</p>
-                        
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <h4>Client</h4>
-                                <p>Geo Dzair Solutions</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Timeline</h4>
-                                <p>4 Months</p>
-                            </div>
-                            <div class="detail-item">
-                                <h4>Role</h4>
-                                <p>Co-founder & Designer</p>
-                            </div>
-                        </div>
-                        
-                        <div class="tools">
-                            <span class="tool">Figma</span>
-                            <span class="tool">Flutter</span>
-                            <span class="tool">PHP</span>
-                            <span class="tool">Brand strategy</span>
-                        </div>
-                        
-                        <a href="https://geodzairsolutions.com/index.html" class="btn">View Project</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="sidequests">
+      <div class="sec-head reveal">
+        <h2>Sidequests.</h2>
+        <p>Concepts, university builds and hackathons. The projects I do because the problem is interesting.</p>
+      </div>
+      <div class="bento">
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/runnly.webp" alt="Three Runnly screens: a trail map with milestone flags, a live run with distance and a pause button, and a profile with rank, friends and history." width="1600" height="1067" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/runnly.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">concept</span><span class="tag">Gamification</span></div>
+            <div><h3>Runnly, a running app for remote workers</h3><p>Milestone phases, badges and virtual gifts turn outdoor running into progress you want to keep making. Built for people who sit all day.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/inspectro-hse.webp" alt="Three Inspectro screens: a role picker with sign-in, a home screen with report categories and templates, and an incident note with a photo of broken glass." width="1600" height="900" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/inspectro-hse.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">concept</span><span class="tag">Field safety</span></div>
+            <div><h3>Inspectro, faster HSE field reporting</h3><p>A self-initiated concept for HSE officers in the field: role-based sign-in, report templates by category, and incident notes backed by photos. Not commissioned by Aramco.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--full reveal">
+          <figure class="shot">
+            <img src="assets/courier.webp" alt="Courier platform screens: sign-in, a map to accept or reject a delivery, a carrier dashboard, an order form, shipment tracking and shipment details." width="1600" height="900" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/courier.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">concept</span><span class="tag">B2B logistics</span></div>
+            <div><h3>Courier platform for hypermarket restocking</h3><p>An inventory and restocking workflow that streamlines how stores get replenished. Carriers accept requests and track shipments, and branches place orders and follow delivery history.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/crop-planning.webp" alt="Crop-planning system screens." width="1600" height="1000" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/crop-planning.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">master's</span><span class="tag">AI</span></div>
+            <div><h3>Crop-planning system</h3><p>An AI-driven planner. Co-authored a peer-reviewed paper on soil classification for precision agriculture in Algeria.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/smart-school.webp" alt="Smart-school system screens." width="1600" height="1000" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/smart-school.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">bachelor's</span><span class="tag">Mobile and web</span></div>
+            <div><h3>Smart-school system</h3><p>One product connecting teachers, parents and administrators on mobile and web. Also organised university IT expos.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/ai-medical-bot.webp" alt="AI Medical Bot screens." width="1600" height="1000" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/ai-medical-bot.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">hackathon</span><span class="tag">Finalist</span></div>
+            <div><h3>AI Medical Bot</h3><p>National hackathon finalist at GDG Constantine.</p></div>
+          </div>
+        </article>
+        <article class="card sq sq--half reveal">
+          <figure class="shot">
+            <img src="assets/digitalisation-algeria.webp" alt="Digitalisation of Algeria concept screens." width="1600" height="1000" loading="lazy" decoding="async" onerror="this.closest('.shot').classList.add('is-empty')">
+            <figcaption class="shot__empty"><span class="label">screens coming soon</span><span class="shot__file mono">assets/digitalisation-algeria.webp</span></figcaption>
+          </figure>
+          <div class="sq__body">
+            <div class="card__top"><span class="label scramble">hackathon</span><span class="tag">Finalist</span></div>
+            <div><h3>Digitalisation of Algeria</h3><p>Startup City Hackathon finalist, hosted by Elec Club M'Sila.</p></div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Skills Section - Enhanced with cute cards -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-title">
-                <h2>Skills & Expertise</h2>
-            </div>
-            
-            <div class="skills-container">
-                <!-- UX/UI Skills Card -->
-                <div class="skill-card">
-                    <h3><i class="fas fa-pencil-ruler"></i> UX/UI Skills</h3>
-                    <ul class="skill-list">
-                        <li>UX research & strategy</li>
-                        <li>User flows & Wireframing</li>
-                        <li>High-fidelity UI design</li>
-                        <li>Prototyping (Figma, Adobe XD)</li>
-                        <li>Human-centered design</li>
-                        <li>Usability testing</li>
-                        <li>Stakeholder communication</li>
-                        <li>Problem framing</li>
-                        <li>Competitive analysis</li>
-                        <li>Design systems</li>
-                    </ul>
-                </div>
-                
-                <!-- Technical Skills Card -->
-                <div class="skill-card">
-                    <h3><i class="fas fa-laptop-code"></i> Technical Skills</h3>
-                    <ul class="skill-list">
-                        <li>Problem-solving</li>
-                        <li>Critical thinking</li>
-                        <li>Data analysis</li>
-                        <li>Academic research</li>
-                        <li>Project documentation</li>
-                        <li>Report writing</li>
-                        <li>Project tracking</li>
-                        <li>Adaptability</li>
-                        <li>Team collaboration</li>
-                        <li>Resilience & Grit</li>
-                    </ul>
-                </div>
-                
-                <!-- Tools Card with Icons -->
-                <div class="skill-card">
-                    <h3><i class="fas fa-tools"></i> Tools</h3>
-                    <div class="tools-grid">
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-figma"></i></div>
-                            <div class="tool-name">Figma</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-pencil-ruler"></i></div>
-                            <div class="tool-name">Adobe XD</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-sketch"></i></div>
-                            <div class="tool-name">Sketch</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <div class="tool-name">Framer</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-canva"></i></div>
-                            <div class="tool-name">Canva</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-jira"></i></div>
-                            <div class="tool-name">Jira</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-tasks"></i></div>
-                            <div class="tool-name">ClickUp</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-book"></i></div>
-                            <div class="tool-name">Notion</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-microsoft"></i></div>
-                            <div class="tool-name">MS Teams</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fab fa-android"></i></div>
-                            <div class="tool-name">Android Studio</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-file-alt"></i></div>
-                            <div class="tool-name">Microsoft Office</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-chart-line"></i></div>
-                            <div class="tool-name">Lucidchart</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-chart-bar"></i></div>
-                            <div class="tool-name">Power BI</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">HTML, CSS</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">JavaScript</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">PHP Laraval </div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">Flutter </div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">Java</div>
-                        </div>
-                        <div class="tool-item">
-                            <div class="tool-icon"><i class="fas fa-code"></i></div>
-                            <div class="tool-name">Python</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-                
-                <!-- Languages Section - Horizontal Display -->
-            <div class="languages-section">
-                <div class="section-title">
-                    <h2>Languages</h2>
-                </div>
-                
-                <div class="languages-container">
-                    <!-- English -->
-                    <div class="language-card">
-                        <div class="language-icon">
-                            <i class="fas fa-language"></i>
-                        </div>
-                        <div class="language-name">English</div>
-                        <div class="language-level">Professional proficiency (IELTS 7.5)</div>
-                    </div>
-                    
-                    <!-- French -->
-                    <div class="language-card">
-                        <div class="language-icon">
-                            <i class="fas fa-language"></i>
-                        </div>
-                        <div class="language-name">French</div>
-                        <div class="language-level">Intermediate (TCF B2)</div>
-                    </div>
-                    
-                    <!-- Arabic -->
-                    <div class="language-card">
-                        <div class="language-icon">
-                            <i class="fas fa-language"></i>
-                        </div>
-                        <div class="language-name">Arabic</div>
-                        <div class="language-level">Native</div>
-                    </div>
-                </div>
-            </div>
+    <section id="arabic">
+      <div class="rtl">
+        <div class="reveal">
+          <h2>Arabic first, or at least <button class="rtl-word" type="button" id="flip" aria-pressed="false">RTL</button> ready.</h2>
+          <p>I am a native Arabic speaker, so right-to-left is not a plugin I add at the end. Layout, alignment, numerals and type all follow the reading direction from the first wireframe. Press the dashed word to see it flip.</p>
+          <ul>
+            <li>Mirrored layouts, icons and progress indicators</li>
+            <li>Arabic and Latin type chosen as one pair</li>
+            <li>Accessibility checked with WCAG in mind</li>
+          </ul>
         </div>
-    </section>
+        <div class="reveal">
+          <div class="demo" id="demo" dir="ltr">
+            <div class="phone">
+              <div class="phone__top"><b id="demo-title">Vehicle listing</b><span class="tag" id="demo-tag">Example</span></div>
+              <div class="thumb"></div>
+              <small id="demo-meta">2022 · Automatic · 84,000 km</small>
+              <span class="btn btn--primary" id="demo-btn" role="presentation">View details</span>
             </div>
+            <p class="demo-note">Layout example, not a real listing.</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-title">
-                <h2>Work Experience</h2>
-            </div>
-            
-            <div class="timeline">
-                <!-- Experience 1 -->
-                <div class="timeline-item left">
-                    <div class="timeline-content">
-                        <h3>Product Designer | UI/UX Designer</h3>
-                        <h4>EasyGlobalTradeInc | Full time | Sept 2021 - April 2025</h4>
-                        <p>Remote (USA & Canada)</p>
-                        <ul>
-                            <li>Designed and optimized user journeys for 10+ cross-platform products</li>
-                            <li>Conducted research sessions, interviews, and usability tests</li>
-                            <li>Built pixel-perfect prototypes in Figma</li>
-                            <li>Led UI design for inventory management system</li>
-                            <li>Collaborated with developers for clean, scalable design specs</li>
-                            <li>Provided detailed reports using Jira</li>
-                        </ul>
-                        
-                        <div class="achievements">
-                            <h4>Key Achievements</h4>
-                            <ul>
-                                <li>Reduced design-development iteration by 35%</li>
-                                <li>Increased user engagement by 40% after major UI overhaul</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Experience 2 -->
-                <div class="timeline-item right">
-                    <div class="timeline-content">
-                        <h3>UI/UX Designer</h3>
-                        <h4>Qareeb | Full time | Nov 2024 - April 2025</h4>
-                        <p>Hybrid (Algiers, Algeria)</p>
-                        <ul>
-                            <li>Designed multiple product identities from scratch</li>
-                            <li>Developed and scaled AI-powered SaaS platform (Wizabot)</li>
-                            <li>Delivered high-fidelity prototypes for mobile-first platforms</li>
-                            <li>Conducted usability testing to validate flows</li>
-                            <li>Collaborated with developers for seamless handoff</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <!-- Experience 3 -->
-                <div class="timeline-item left">
-                    <div class="timeline-content">
-                        <h3>Co-founder | Product Designer | Mobile Developer</h3>
-                        <h4>Geo Dzair Solutions | Part time | Aug 2023 - July 2024</h4>
-                        <p>Constantine, Algeria</p>
-                        <ul>
-                            <li>Designed and developed GIS-based mobile app</li>
-                            <li>Led market research and UX strategy</li>
-                            <li>Aligned product roadmap with business objectives</li>
-                            <li>Translated stakeholder needs into product features</li>
-                        </ul>
-                        
-                        <div class="achievements">
-                            <h4>Key Achievements</h4>
-                            <ul>
-                                <li>Launched MVP in under 4 months</li>
-                                <li>Secured initial funding and strategic partnerships</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="how">
+      <div class="sec-head reveal">
+        <h2>Working with me.</h2>
+        <p>What you can expect on a team, drawn from how I have run delivery before.</p>
+      </div>
+      <div class="how reveal">
+        <div><p class="label scramble">before the work</p><h3>A written goal</h3><p>I turn market and stakeholder needs into requirements the team can build and measure.</p></div>
+        <div><p class="label scramble">during the work</p><h3>A backlog that says no</h3><p>Features are ranked against business goals and user needs, and the sprint stays honest.</p></div>
+        <div><p class="label scramble">at hand-off</p><h3>Components, not screenshots</h3><p>A documented system and clear specs, so developers build from shared parts.</p></div>
+        <div><p class="label scramble">after launch</p><h3>Docs and training</h3><p>Onboarding material, process guides and team training, so the system outlives my involvement.</p></div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Get In Touch</h2>
-            </div>
-            
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Let's talk about your project</h3>
-                    <p>Feel free to reach out for collaborations or just a friendly hello. I'm always open to discussing new projects and opportunities.</p>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <p>mountahaboukallel@gmail.com</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Location</h4>
-                            <p>Skikda, Algeria</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Portfolio</h4>
-                            <p>www.mountaha.design</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" placeholder="Enter your name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" placeholder="Enter your email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" placeholder="What is this regarding?">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" placeholder="Enter your message" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
-                </div>
-            </div>
+    <section id="about">
+      <div class="about">
+        <div class="reveal">
+          <p class="label scramble">about</p>
+          <p class="about__lead" style="margin-top:1rem">I am a product designer with a computer science degree, <span>four years of remote delivery</span> behind me, and a habit of owning the roadmap as well as the pixels.</p>
+          <div class="xp">
+            <div class="xp-row"><time>2026 – now</time><div><strong>Product Designer and Project Manager</strong>, Bawabati Alalam<p>Automotive platforms, design system, Agile delivery.</p></div></div>
+            <div class="xp-row"><time>2024 – 2025</time><div><strong>Product Designer (contract)</strong>, Qareeb<p>AI SaaS redesign and design system.</p></div></div>
+            <div class="xp-row"><time>2023 – 2024</time><div><strong>Co-founder, Product Manager and Designer</strong>, Geo Dzair Solutions<p>GIS startup and MVP.</p></div></div>
+            <div class="xp-row"><time>2021 – 2025</time><div><strong>Lead Product Designer and Product Owner</strong>, Easy Global Trade<p>Started in customer service and data entry in 2021, then business analysis and UI/UX, then led product.</p></div></div>
+          </div>
         </div>
+        <div class="facts reveal">
+          <div><h3>Languages</h3><p>Arabic (native), English (IELTS 7.5), French (TCF B2)</p></div>
+          <div><h3>Education</h3><ul><li>Master's in Mathematics and Computer Science, Constantine 2 (2022 – 2024)</li><li>Bachelor's in Mathematics and Computer Science, Constantine 2 (2019 – 2022)</li></ul></div>
+          <div><h3>Design and product</h3><p>UX research, information architecture, prototyping, usability testing, accessibility, responsive and RTL design, roadmaps, Scrum, stakeholder communication.</p></div>
+          <div><h3>Tools and code</h3><p>Figma, Adobe XD, Sketch, Framer, Jira, ClickUp, Notion, Power BI. HTML, CSS, JavaScript, Python, SQL, Firebase, Git.</p></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="social-links">
-                <a href="#"><i class="fab fa-behance"></i></a>
-                <a href="#"><i class="fab fa-dribbble"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-            </div>
-            <p>&copy; 2025 Mountaha Boukalel. All rights reserved.</p>
-        </div>
-    </footer>
+    <section class="contact" id="contact">
+      <h2 class="reveal">Let's build <em>something</em> that ships.</h2>
+      <div class="contact__row reveal">
+        <span class="email" id="email-text">mountahaboukallel@gmail.com</span>
+        <button class="btn btn--primary magnet" type="button" id="copy">Copy email</button>
+        <a class="btn magnet" href="https://www.linkedin.com/in/mountaha-boukallel-b1672a1b2/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
 
-    <script>
-        // Filter functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    // Remove active class from all buttons
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    
-                    // In a real implementation, you would filter projects here
-                    // For this demo, we'll just show a message
-                    alert(`Filtering by: ${this.textContent}`);
-                });
-            });
-            
-            // Smooth scrolling for navigation links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            // Form submission
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Get form values
-                    const name = document.getElementById('name').value;
-                    const email = document.getElementById('email').value;
-                    
-                    // Show success message
-                    alert(`Thank you ${name}! Your message has been sent. I'll get back to you at ${email} soon.`);
-                    
-                    // Reset form
-                    contactForm.reset();
-                });
-            }
-        });
-    </script>
+  <footer>
+    <span class="label">Coded by hand in Al Khobar. HTML, CSS and a little JavaScript.</span>
+    <span class="label" lang="ar" dir="rtl" style="text-transform:none;letter-spacing:0">شكرا لأنك وصلت إلى هنا</span>
+  </footer>
+</div>
+
+<div class="chip" id="chip" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var hover = window.matchMedia("(hover: hover)").matches;
+  function motionOn() { return root.getAttribute("data-motion") !== "off"; }
+
+  /* nav scrolled state */
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* mobile menu */
+  var menu = document.getElementById("menu"), links = document.getElementById("links");
+  menu.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.addEventListener("click", function (e) { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+
+  /* motion toggle */
+  var mbtn = document.getElementById("motion");
+  function syncMotion() { var on = motionOn(); mbtn.textContent = on ? "Motion: on" : "Motion: off"; mbtn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  mbtn.addEventListener("click", function () { if (motionOn()) root.setAttribute("data-motion", "off"); else root.removeAttribute("data-motion"); syncMotion(); });
+  syncMotion();
+
+  /* clock in Riyadh */
+  var clock = document.getElementById("clock");
+  function tick() {
+    try { clock.textContent = "· " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }).format(new Date()) + " local"; } catch (e) {}
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else { revealEls.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* label scramble, resting state is the real text */
+  var chars = "abcdefghijklmnopqrstuvwxyz0123456789/";
+  function scramble(el) {
+    var finalText = el.getAttribute("data-final") || el.textContent;
+    el.setAttribute("data-final", finalText);
+    if (!motionOn()) { el.textContent = finalText; return; }
+    var frame = 0, total = 18;
+    var timer = setInterval(function () {
+      frame++;
+      var reveal = Math.floor((frame / total) * finalText.length);
+      var out = "";
+      for (var i = 0; i < finalText.length; i++) {
+        var c = finalText[i];
+        out += (i < reveal || c === " " || c === "/") ? c : chars[Math.floor(Math.random() * chars.length)];
+      }
+      el.textContent = out;
+      if (frame >= total) { clearInterval(timer); el.textContent = finalText; }
+    }, 32);
+  }
+  if ("IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { scramble(en.target); so.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".scramble").forEach(function (el) { so.observe(el); });
+  }
+
+  /* pointer effects: hero glow, spotlight cards, magnetic buttons, cursor chip */
+  if (hover) {
+    var hero = document.querySelector(".hero"), chip = document.getElementById("chip");
+    var px = 0, py = 0, raf = 0, chipX = 0, chipY = 0;
+    window.addEventListener("pointermove", function (e) {
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        if (!motionOn()) return;
+        var r = hero.getBoundingClientRect();
+        if (py >= r.top && py <= r.bottom) {
+          hero.style.setProperty("--gx", (px / window.innerWidth * 100) + "%");
+          hero.style.setProperty("--gy", ((py - r.top) / r.height * 100) + "%");
+        }
+        chip.style.transform = "translate(" + (px + 18) + "px," + (py + 18) + "px)";
+      });
+    }, { passive: true });
+
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      }, { passive: true });
+    });
+
+    document.querySelectorAll(".magnet").forEach(function (m) {
+      m.addEventListener("pointermove", function (e) {
+        if (!motionOn()) return;
+        var r = m.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.25, dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+        m.style.transform = "translate(" + dx + "px," + dy + "px)";
+      });
+      m.addEventListener("pointerleave", function () { m.style.transform = ""; });
+    });
+
+    document.querySelectorAll(".case summary").forEach(function (s) {
+      s.addEventListener("pointerenter", function () { if (!motionOn()) return; chip.textContent = s.getAttribute("data-out") || ""; chip.classList.add("on"); });
+      s.addEventListener("pointerleave", function () { chip.classList.remove("on"); });
+    });
+  }
+
+  /* RTL joke: mirror the demo */
+  var flip = document.getElementById("flip"), demo = document.getElementById("demo");
+  flip.addEventListener("click", function () {
+    var rtl = demo.getAttribute("dir") !== "rtl";
+    demo.setAttribute("dir", rtl ? "rtl" : "ltr");
+    demo.setAttribute("lang", rtl ? "ar" : "en");
+    flip.setAttribute("aria-pressed", rtl ? "true" : "false");
+    document.getElementById("demo-title").textContent = rtl ? "إعلان مركبة" : "Vehicle listing";
+    document.getElementById("demo-tag").textContent = rtl ? "مثال" : "Example";
+    document.getElementById("demo-meta").textContent = rtl ? "٢٠٢٢ · أوتوماتيك · ٨٤٬٠٠٠ كم" : "2022 · Automatic · 84,000 km";
+    document.getElementById("demo-btn").textContent = rtl ? "عرض التفاصيل" : "View details";
+  });
+
+  /* copy email */
+  var copy = document.getElementById("copy"), email = "mountahaboukallel@gmail.com";
+  copy.addEventListener("click", function () {
+    var original = "Copy email";
+    function done() { copy.textContent = "Copied"; setTimeout(function () { copy.textContent = original; }, 1600); }
+    function fallback() {
+      var el = document.getElementById("email-text");
+      if (window.getSelection) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      copy.textContent = "Select and copy"; setTimeout(function () { copy.textContent = original; }, 2000);
+    }
+    try { navigator.clipboard.writeText(email).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+<script>
+/* Sidequest images that are not uploaded yet show a placeholder instead of a broken icon. */
+(function () {
+  document.querySelectorAll(".shot img").forEach(function (img) {
+    function mark() { img.closest(".shot").classList.add("is-empty"); }
+    if (img.complete && img.naturalWidth === 0) mark();
+    img.addEventListener("error", mark);
+  });
+})();
+</script>
 </body>
 </html>
